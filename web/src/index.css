@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+
+/* Brand tokens. Usage: bg-brand, text-ink, bg-lime...
+   Never use lime as text color on white (low contrast). */
+@theme {
+  --color-brand: #027832;
+  --color-brand-dark: #036b2d;
+  --color-lime: #cfda58;
+  --color-ink: #10261a;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
