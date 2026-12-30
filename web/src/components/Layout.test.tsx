@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { routes } from '../router';
@@ -13,10 +13,11 @@ describe('Layout', () => {
   it('renders the logo and the WhatsApp link', () => {
     renderAt('/');
     expect(screen.getByRole('img', { name: 'L de Limpeza' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'WhatsApp (62) 9 8178-4453' })).toHaveAttribute(
-      'href',
-      'https://wa.me/5562981784453',
-    );
+    expect(
+      within(screen.getByRole('contentinfo')).getByRole('link', {
+        name: 'WhatsApp (62) 9 8178-4453',
+      }),
+    ).toHaveAttribute('href', 'https://wa.me/5562981784453');
     for (const link of screen.getAllByRole('link', { name: 'Falar no WhatsApp' })) {
       expect(link).toHaveAttribute(
         'href',

@@ -4,7 +4,7 @@ import { company, whatsappUrl } from '../lib/company';
 export function Footer() {
   return (
     // Extra bottom padding on mobile so the floating WhatsApp button never covers content.
-    <footer className="bg-brand-dark text-white">
+    <footer className="bg-ink text-white">
       <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 pt-6 pb-24 text-sm sm:flex-row sm:items-center sm:justify-between sm:pb-6">
         <div>
           <p className="font-semibold">{company.name}</p>

@@ -14,7 +14,7 @@ export function Layout({ demo = isDemoMode }: LayoutProps) {
     <div className="flex min-h-dvh flex-col">
       {demo && <DemoBanner />}
       <Header />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="flex-1">
         <Outlet />
       </main>
       <Footer />

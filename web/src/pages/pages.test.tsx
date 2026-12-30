@@ -10,22 +10,40 @@ function renderAt(path: string) {
 }
 
 describe('HomePage', () => {
-  it('lists all services', () => {
+  it('lists all services with a quote link each', () => {
     renderAt('/');
-    const list = screen.getByRole('heading', { name: 'Serviços' })
-      .nextElementSibling as HTMLElement;
-    const items = within(list).getAllByRole('listitem');
-    expect(items).toHaveLength(services.length);
+    const section = screen
+      .getByRole('heading', { name: 'Serviços' })
+      .closest('section') as HTMLElement;
+    expect(within(section).getAllByRole('listitem')).toHaveLength(services.length);
     for (const service of services) {
-      expect(within(list).getByRole('heading', { name: service.name })).toBeInTheDocument();
+      expect(within(section).getByText(service.name)).toBeInTheDocument();
     }
+    const links = within(section).getAllByRole('link', {
+      name: 'Pedir orçamento deste serviço',
+      hidden: true,
+    });
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(
+      services.map((s) => `/orcamento?servico=${s.id}`),
+    );
+  });
+
+  it('shows the live open status', () => {
+    renderAt('/');
+    const contact = screen
+      .getByRole('heading', { name: 'Fale com a gente' })
+      .closest('section') as HTMLElement;
+    expect(within(contact).getByText(/^(Aberto agora|Fechado agora)/)).toBeInTheDocument();
   });
 
   it('shows how it works, contact and business hours', () => {
     renderAt('/');
     expect(screen.getByRole('heading', { name: 'Como funciona' })).toBeInTheDocument();
-    expect(screen.getByText('Segunda a sexta: 07:00 às 18:00')).toBeInTheDocument();
-    expect(screen.getByText('Sábado: 07:00 às 12:00')).toBeInTheDocument();
+    const contact = screen
+      .getByRole('heading', { name: 'Fale com a gente' })
+      .closest('section') as HTMLElement;
+    expect(within(contact).getByText('Segunda a sexta: 07:00 às 18:00')).toBeInTheDocument();
+    expect(within(contact).getByText('Sábado: 07:00 às 12:00')).toBeInTheDocument();
   });
 
   it('links the quote CTA to /orcamento', () => {

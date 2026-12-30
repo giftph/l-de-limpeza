@@ -9,7 +9,7 @@ const RETENTION_MONTHS = 12;
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h2 className="text-xl font-semibold text-brand-dark">{title}</h2>
+      <h2 className="font-display text-2xl font-bold text-brand-dark">{title}</h2>
       {children}
     </section>
   );
@@ -24,9 +24,11 @@ export function PrivacyPage() {
   const deletionUrl = whatsappUrl('Olá! Quero pedir a exclusão dos meus dados.');
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8 leading-relaxed">
+    <article className="mx-auto max-w-3xl space-y-8 px-4 py-12 leading-relaxed">
       <header>
-        <h1 className="text-3xl font-bold text-brand-dark">Política de privacidade</h1>
+        <h1 className="font-display text-4xl font-extrabold tracking-tight text-brand-dark">
+          Política de privacidade
+        </h1>
         <p className="mt-2 text-sm text-ink/70">Última atualização: {LAST_UPDATED}</p>
       </header>
 
