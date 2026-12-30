@@ -1,0 +1,25 @@
+# Render Blueprint: API (Fastify) on the free plan.
+services:
+  - type: web
+    name: l-de-limpeza-api
+    runtime: node
+    plan: free
+    region: virginia
+    # --include=dev: TypeScript is needed to build even with NODE_ENV=production.
+    buildCommand: npm ci --include=dev && npm run build -w shared && npm run build -w api
+    startCommand: npm run start -w api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '24'
+      - key: DEMO_MODE
+        value: 'true'
+      # Set in the Render dashboard (never commit real values):
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

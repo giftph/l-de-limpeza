@@ -1,0 +1,29 @@
+# Netlify: static web app (portfolio demo).
+[build]
+  command = "npm run build -w shared && npm run build -w web"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # Portfolio demo: shows the "Ambiente de demonstração" banner.
+  VITE_DEMO_MODE = "true"
+  # VITE_API_URL is set in the Netlify UI (points to the Render API).
+
+# SPA: every route (/servicos/..., /orcamento) is served by index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

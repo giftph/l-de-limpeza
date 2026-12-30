@@ -35,7 +35,7 @@ Fluxo principal: visitante pede orçamento no site → pedido aparece no painel 
 - `api/`: Node.js, TypeScript, Fastify, Zod, `@react-pdf/renderer`
 - Banco e login: Supabase (PostgreSQL e Auth)
 - Testes: Vitest
-- Deploy: Vercel (web) e Render ou Railway (api)
+- Deploy: Netlify (web) e Render (api), decidido em 30/12/2026. Config em `netlify.toml` e `render.yaml`.
 
 ## Estrutura
 ```
