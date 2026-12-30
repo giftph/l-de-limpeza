@@ -3,6 +3,7 @@ import { isDemoMode } from '../lib/env';
 import { DemoBanner } from './DemoBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { WhatsAppButton } from './WhatsAppButton';
 
 type LayoutProps = {
   demo?: boolean;
@@ -17,6 +18,7 @@ export function Layout({ demo = isDemoMode }: LayoutProps) {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

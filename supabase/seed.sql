@@ -50,7 +50,7 @@ insert into public.quote_items (id, request_id, description, quantity, unit_pric
   ('00000000-0000-4000-8000-000000000405', '00000000-0000-4000-8000-000000000305', 'Limpeza após o evento', 1, 80000)
 on conflict (id) do nothing;
 
--- Times in Brasília time (company opens at 07:30).
+-- Times in Brasília time (company opens at 07:00).
 insert into public.appointments (id, request_id, team_id, starts_at, ends_at, status) values
   ('00000000-0000-4000-8000-000000000501', '00000000-0000-4000-8000-000000000304', '00000000-0000-4000-8000-000000000101',
    (current_date + 1 + time '08:00') at time zone 'America/Sao_Paulo',

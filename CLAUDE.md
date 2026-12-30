@@ -54,7 +54,10 @@ supabase/seed.sql
 ## Dados da empresa
 - WhatsApp: (62) 9 8178-4453
 - Cidade: Senador Canedo, GO
-- Horário: abre às 07:30. Confirmar dias e horário de fechamento antes de publicar.
+- Razão/nome: L de Limpeza, CNPJ 18.111.733/0001-69
+- Horário (confirmado em 29/12/2026): segunda a sexta 07:00 às 18:00; sábado 07:00 às 12:00
+- Pedido de exclusão de dados: pelo WhatsApp
+- Prazo de guarda de pedidos não convertidos: 12 meses (sugerido; confirmar antes do deploy)
 - Serviços: limpeza pré e pós mudança; pós obra; comercial e residencial; comercial diária ou mensal; antes, durante e após eventos; escritórios e locais de trabalho.
 
 Não inventar depoimentos, fotos, números de clientes nem certificações. Sem foto real, usar ícones.
