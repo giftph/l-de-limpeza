@@ -15,17 +15,14 @@ describe('HomePage', () => {
     const section = screen
       .getByRole('heading', { name: 'Serviços' })
       .closest('section') as HTMLElement;
+    // One compact card per service, all in a single row.
     expect(within(section).getAllByRole('listitem')).toHaveLength(services.length);
     for (const service of services) {
       expect(within(section).getByText(service.name)).toBeInTheDocument();
+      expect(
+        within(section).getByRole('link', { name: `Pedir orçamento de ${service.name}` }),
+      ).toHaveAttribute('href', `/orcamento?servico=${service.id}`);
     }
-    const links = within(section).getAllByRole('link', {
-      name: 'Pedir orçamento deste serviço',
-      hidden: true,
-    });
-    expect(links.map((l) => l.getAttribute('href'))).toEqual(
-      services.map((s) => `/orcamento?servico=${s.id}`),
-    );
   });
 
   it('shows the live open status', () => {
