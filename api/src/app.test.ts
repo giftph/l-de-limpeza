@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { buildApp } from './app.js';
 import { parseEnv } from './lib/env.js';
+import { createFakeQuotes } from './test/fakes.js';
+
+const testEnv = (extra: Record<string, string> = {}) => parseEnv({ NODE_ENV: 'test', ...extra });
 
 describe('GET /health', () => {
   it('returns ok', async () => {
-    const app = await buildApp(parseEnv({ NODE_ENV: 'test' }));
+    const app = await buildApp(testEnv(), { quotes: createFakeQuotes().repo });
     const response = await app.inject({ method: 'GET', url: '/health' });
 
     expect(response.statusCode).toBe(200);
@@ -13,7 +16,9 @@ describe('GET /health', () => {
   });
 
   it('allows only the configured CORS origin', async () => {
-    const app = await buildApp(parseEnv({ NODE_ENV: 'test', CORS_ORIGIN: 'https://site.example' }));
+    const app = await buildApp(testEnv({ CORS_ORIGIN: 'https://site.example' }), {
+      quotes: createFakeQuotes().repo,
+    });
     const response = await app.inject({
       method: 'GET',
       url: '/health',
@@ -27,10 +32,14 @@ describe('GET /health', () => {
 
 describe('parseEnv', () => {
   it('applies defaults', () => {
-    expect(parseEnv({})).toMatchObject({ PORT: 3333, NODE_ENV: 'development' });
+    expect(testEnv()).toMatchObject({ PORT: 3333, DEMO_MODE: false });
   });
 
   it('rejects an invalid port', () => {
-    expect(() => parseEnv({ PORT: 'abc' })).toThrow(/Invalid environment variables/);
+    expect(() => testEnv({ PORT: 'abc' })).toThrow(/Invalid environment variables/);
+  });
+
+  it('requires Supabase outside tests', () => {
+    expect(() => parseEnv({ NODE_ENV: 'production' })).toThrow(/SUPABASE_URL/);
   });
 });

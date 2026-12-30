@@ -3,18 +3,20 @@
   "private": true,
   "type": "module",
   "workspaces": [
+    "shared",
     "web",
     "api"
   ],
   "scripts": {
     "dev": "concurrently -n web,api -c green,blue \"npm run dev -w web\" \"npm run dev -w api\"",
     "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces",
-    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run build -w shared && npm run test --workspaces",
+    "typecheck": "npm run build -w shared && npm run typecheck --workspaces",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:push": "node scripts/db-push.mjs"
+    "db:push": "node scripts/db-push.mjs",
+    "predev": "npm run build -w shared"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
