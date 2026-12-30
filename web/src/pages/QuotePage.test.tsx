@@ -70,8 +70,18 @@ describe('QuotePage', () => {
     await fillValidForm(user);
     await user.click(screen.getByRole('button', { name: 'Enviar pedido' }));
 
-    expect(await screen.findByRole('heading', { name: 'Pedido enviado!' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Pedido recebido!' })).toBeInTheDocument();
     expect(screen.getByText('ABCD1234')).toBeInTheDocument();
+
+    // Last step: the customer sends the full request to the company on WhatsApp.
+    const whatsapp = screen.getByRole('link', { name: 'Enviar pelo WhatsApp' });
+    const message = new URL(whatsapp.getAttribute('href')!).searchParams.get('text')!;
+    expect(whatsapp.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5562981784453\?/);
+    expect(message).toContain('Pedido: ABCD1234');
+    expect(message).toContain('Nome: Maria Teste');
+    expect(message).toContain(`Serviço: ${services[1]!.name}`);
+    expect(message).toContain('Imóvel: Apartamento, 70 m²');
+    expect(message).toContain('Bairro: Centro');
 
     const [url, init] = fetchMock.mock.calls[0]!;
     expect(url).toMatch(/\/public\/quote-requests$/);

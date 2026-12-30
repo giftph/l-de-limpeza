@@ -9,7 +9,10 @@ import { createSupabaseQuoteRepository } from './quotes.js';
 const url = process.env.SUPABASE_URL ?? '';
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
 
-describe.skipIf(!url || !serviceKey)('Supabase quote repository (integration)', () => {
+// Writes to the database: only runs against a demo project (DEMO_MODE=true), never the real one.
+const demoDb = process.env.DEMO_MODE === 'true';
+
+describe.skipIf(!demoDb || !url || !serviceKey)('Supabase quote repository (integration)', () => {
   const db = createClient(url, serviceKey, { auth: { persistSession: false } });
   const repo = createSupabaseQuoteRepository(db);
   const phone = `629${String(randomInt(10_000_000, 99_999_999))}`;

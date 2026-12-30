@@ -1,12 +1,12 @@
-# Netlify: static web app (portfolio demo).
+# Netlify: static web app (production site of L de Limpeza).
 [build]
   command = "npm run build -w shared && npm run build -w web"
   publish = "web/dist"
 
 [build.environment]
   NODE_VERSION = "24"
-  # Portfolio demo: shows the "Ambiente de demonstração" banner.
-  VITE_DEMO_MODE = "true"
+  # Real site: no demo banner. Set to "true" only in a separate demo deploy.
+  VITE_DEMO_MODE = "false"
   # VITE_API_URL is set in the Netlify UI (points to the Render API).
 
 # SPA: every route (/servicos/..., /orcamento) is served by index.html.

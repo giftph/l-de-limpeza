@@ -97,6 +97,8 @@ Dinheiro sempre em centavos inteiros. Conflito de agenda impedido no banco, com 
 - O usuário `demo` só existe no ambiente de demonstração.
 
 ## Demonstração do portfólio
+> Atualização 30/12/2026: o projeto Supabase atual (antes "demo") virou o banco REAL da empresa e o site publicado é o site real (sem faixa de demonstração). Os dados fictícios foram apagados. Nunca rodar o seed nem os testes de integração nele (eles só rodam com DEMO_MODE=true). Se for preciso uma demo de portfólio, criar outro projeto Supabase.
+
 Usar um projeto Supabase separado do real, só com dados fictícios do `seed.sql` (nomes e telefones claramente falsos). Nunca copiar dados de clientes reais. Mostrar o aviso "Ambiente de demonstração" e não enviar mensagens reais.
 
 ## Etapas

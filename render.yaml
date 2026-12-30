@@ -15,7 +15,7 @@ services:
       - key: NODE_VERSION
         value: '24'
       - key: DEMO_MODE
-        value: 'true'
+        value: 'false'
       # Set in the Render dashboard (never commit real values):
       - key: CORS_ORIGIN
         sync: false

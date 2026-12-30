@@ -14,6 +14,7 @@ import { Link, useSearchParams } from 'react-router';
 import { submitQuote } from '../lib/api';
 import { whatsappUrl } from '../lib/company';
 import { maskPhone } from '../lib/phoneMask';
+import { buildQuoteWhatsappMessage, protocolFromId } from '../lib/quoteMessage';
 import { services } from '../lib/services';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
@@ -56,27 +57,30 @@ function Field({
   );
 }
 
-function SuccessCard({ id, name }: { id: string; name: string }) {
-  const protocol = id.slice(0, 8).toUpperCase();
+// After saving, the customer sends the full request to the company on WhatsApp.
+// Until the admin panel exists, this is how the company learns about new requests.
+function SuccessCard({ id, request }: { id: string; request: QuoteRequest }) {
+  const protocol = protocolFromId(id);
   return (
     <div role="status" className="text-center">
       <CheckCircle2 aria-hidden="true" className="mx-auto size-16 text-brand" />
-      <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight">Pedido enviado!</h2>
-      <p className="mx-auto mt-3 max-w-md text-lg text-ink/75">
-        Obrigado, {name.split(' ')[0]}. A gente responde pelo WhatsApp no horário de atendimento.
-      </p>
-      <p className="mt-6 inline-block rounded-xl bg-brand/[0.08] px-4 py-2 font-medium">
+      <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight">Pedido recebido!</h2>
+      <p className="mt-4 inline-block rounded-xl bg-brand/[0.08] px-4 py-2 font-medium">
         Número do pedido: <strong className="font-display tracking-wider">{protocol}</strong>
+      </p>
+      <p className="mx-auto mt-6 max-w-md text-lg text-ink/80">
+        <strong className="text-ink">Último passo, {request.name.split(' ')[0]}:</strong> envie o
+        pedido para nós pelo WhatsApp. A mensagem já vai pronta, é só tocar em enviar.
       </p>
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <a
-          href={whatsappUrl(`Olá! Acabei de pedir um orçamento pelo site. Pedido ${protocol}.`)}
+          href={whatsappUrl(buildQuoteWhatsappMessage(request, id))}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-white hover:bg-brand-dark"
+          className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-brand px-7 text-lg font-semibold text-white shadow-[0_12px_32px_rgb(2_120_50/0.35)] hover:bg-brand-dark"
         >
           <MessageCircle aria-hidden="true" className="size-5" />
-          Falar no WhatsApp
+          Enviar pelo WhatsApp
         </a>
         <Link
           to="/"
@@ -97,7 +101,7 @@ export function QuotePage() {
 
   const [params] = useSearchParams();
   const preselected = services.find((s) => s.id === params.get('servico'))?.id ?? '';
-  const [sent, setSent] = useState<{ id: string; name: string } | null>(null);
+  const [sent, setSent] = useState<{ id: string; request: QuoteRequest } | null>(null);
   const [submitError, setSubmitError] = useState<keyof typeof submitErrors | null>(null);
 
   const {
@@ -127,7 +131,7 @@ export function QuotePage() {
     setSubmitError(null);
     const result = await submitQuote(data);
     if (result.ok) {
-      setSent({ id: result.id, name: data.name });
+      setSent({ id: result.id, request: data });
       window.scrollTo({ top: 0 });
       return;
     }
@@ -166,7 +170,7 @@ export function QuotePage() {
       <div className="mx-auto -mt-20 max-w-3xl px-4 pb-16">
         <div className="rounded-3xl bg-white p-6 shadow-[0_24px_60px_rgb(1_30_13/0.18)] ring-1 ring-ink/5 sm:p-10">
           {sent ? (
-            <SuccessCard id={sent.id} name={sent.name} />
+            <SuccessCard id={sent.id} request={sent.request} />
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
               {submitError && (

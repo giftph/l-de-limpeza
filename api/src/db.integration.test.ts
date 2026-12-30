@@ -8,7 +8,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 const url = process.env.SUPABASE_URL ?? '';
 const anonKey = process.env.SUPABASE_ANON_KEY ?? '';
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
-const configured = Boolean(url && anonKey && serviceKey);
+// Integration tests write to the database: they only run against a demo project
+// (DEMO_MODE=true in api/.env), never against the real one.
+const demoDb = process.env.DEMO_MODE === 'true';
+const configured = demoDb && Boolean(url && anonKey && serviceKey);
 
 const TABLES = [
   'profiles',
