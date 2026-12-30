@@ -8,13 +8,10 @@ export function ContactBand() {
   const status = getOpenStatus(useNow());
 
   return (
-    <section
-      aria-labelledby="contato"
-      className="relative overflow-hidden bg-brand-dark text-white"
-    >
+    <section aria-labelledby="contato" className="relative overflow-hidden bg-deep text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -left-40 size-[36rem] -translate-y-1/2 rounded-full bg-lime/20 blur-3xl"
+        className="pointer-events-none absolute top-1/2 -left-40 size-[36rem] -translate-y-1/2 rounded-full bg-emerald/45 blur-3xl"
       />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:py-20 md:grid-cols-[1.3fr_1fr] md:items-center">
         <div>

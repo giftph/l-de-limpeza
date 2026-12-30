@@ -49,6 +49,7 @@ supabase/seed.sql
 - Logo: `web/src/assets/logo.jpg`
 - Verde principal `#027832`, verde escuro `#036B2D`, verde-limão `#CFDA58`, branco `#FFFFFF`
 - Texto escuro `#10261A`. Não usar verde-limão como cor de texto sobre branco.
+- Só para fundos e luzes (aprovado em 29/12/2026): verde profundo `#013D1B` e brilho esmeralda `#00B04F`. Não usar em logo nem texto.
 - Visual limpo, pensado primeiro para celular.
 
 ## Dados da empresa

@@ -7,6 +7,9 @@
   --color-brand-dark: #036b2d;
   --color-lime: #cfda58;
   --color-ink: #10261a;
+  /* Backgrounds and light only (not for text or logo): deep base + bright emerald glow. */
+  --color-deep: #013d1b;
+  --color-emerald: #00b04f;
   /* Only for the dusty layer of the hero wipe. */
   --color-dust: #c9c2b4;
 
@@ -23,13 +26,14 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Clean side of the hero: brand green lit from the top right, darker at the edges. */
+/* Deep green lit by bright emerald and lime highlights, darker at the edges. */
 .hero-light {
-  background-color: var(--color-brand);
+  background-color: var(--color-deep);
   background-image:
-    radial-gradient(ellipse 60% 55% at 85% 10%, rgb(207 218 88 / 0.35), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 10% 100%, rgb(255 255 255 / 0.1), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgb(16 38 26 / 0.45));
+    radial-gradient(ellipse 55% 50% at 85% 5%, rgb(207 218 88 / 0.45), transparent 65%),
+    radial-gradient(ellipse 70% 70% at 70% 30%, rgb(0 176 79 / 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 5% 100%, rgb(0 176 79 / 0.35), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 50%, rgb(1 30 13 / 0.6));
 }
 
 /* Hero wipe: --p (0..1) comes from useScrollProgress; --angle from the hero size.

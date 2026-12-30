@@ -17,7 +17,7 @@ export function ServiceList() {
       {/* Soft green light behind the grid. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-brand/40 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-emerald/35 blur-3xl"
       />
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-20">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
