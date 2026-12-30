@@ -79,19 +79,11 @@
 .text-glow {
   text-shadow: 0 0 48px rgb(207 218 88 / 0.45);
 }
-@keyframes step-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-
-.step-in {
-  animation: step-in 350ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .step-in {
-    animation: none;
-  }
+/* Subtle technical grid behind dark sections, fading out at the edges. */
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
 }

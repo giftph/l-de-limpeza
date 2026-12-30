@@ -16,7 +16,7 @@ Você é um desenvolvedor full stack sênior. Vai construir comigo o sistema des
 
 ## Critérios de pronto
 - O pedido feito no site aparece no painel.
-- O PDF sai com logo, itens, total em reais e validade de 15 dias.
+- O orçamento sai pelo WhatsApp com serviço, itens e total em reais (a empresa não usa PDF; decidido em 30/12/2026).
 - Não é possível agendar a mesma equipe em horários sobrepostos.
 - Visitante anônimo não consegue ler dados do banco.
 - As telas funcionam em 360 px de largura.
@@ -58,6 +58,7 @@ supabase/seed.sql
 - Razão/nome: L de Limpeza, CNPJ 18.111.733/0001-69
 - Horário (confirmado em 29/12/2026): segunda a sexta 07:00 às 18:00; sábado 07:00 às 12:00
 - Pedido de exclusão de dados: pelo WhatsApp
+- A empresa NÃO envia orçamento em PDF (informado em 30/12/2026): o orçamento é entregue pelo WhatsApp, com valor e itens. Não citar PDF nos textos do site. Etapa 6 e critério já ajustados.
 - Prazo de guarda de pedidos não convertidos: 12 meses (sugerido; confirmar antes do deploy)
 - Serviços: limpeza pré e pós mudança; pós obra; comercial e residencial; comercial diária ou mensal; escritórios e locais de trabalho. (Limpeza de eventos removida a pedido em 29/12/2026.)
 
@@ -105,6 +106,6 @@ Fazer uma por vez. Ao final de cada uma, rodar testes e build, mostrar como test
 3. Página inicial e privacidade
 4. Formulário de orçamento e rota pública da API
 5. Login e painel de pedidos
-6. Itens, PDF e link do WhatsApp
+6. Itens do orçamento, total e mensagem pronta no WhatsApp
 7. Agenda, clientes e serviços
 8. Testes, README com capturas e deploy

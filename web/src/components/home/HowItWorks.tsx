@@ -1,53 +1,49 @@
-import { CalendarDays, ClipboardList, FileText, Search, type LucideIcon } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { steps } from '../../lib/steps';
 
-const steps: { icon: LucideIcon; title: string; text: string }[] = [
-  {
-    icon: ClipboardList,
-    title: 'Você pede o orçamento',
-    text: 'Preencha o formulário em poucos minutos, pelo celular.',
-  },
-  {
-    icon: Search,
-    title: 'A gente analisa',
-    text: 'Nossa equipe avalia o serviço e define o valor.',
-  },
-  {
-    icon: FileText,
-    title: 'Você recebe o PDF',
-    text: 'O orçamento chega no seu WhatsApp, com validade de 15 dias.',
-  },
-  {
-    icon: CalendarDays,
-    title: 'Agendamos a limpeza',
-    text: 'Aprovou? Combinamos o melhor dia e horário com você.',
-  },
-];
+export const howItWorksIntro =
+  'Do pedido à limpeza em quatro passos, tudo combinado pelo WhatsApp.';
 
+// Static version: used on service pages and as the reduced-motion fallback.
 export function HowItWorks() {
   return (
-    <section aria-labelledby="como-funciona" className="hero-light text-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
+    <section
+      aria-labelledby="como-funciona"
+      className="hero-light relative overflow-hidden text-white"
+    >
+      <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-20">
         <h2
           id="como-funciona"
-          className="scroll-mt-8 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl"
+          className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl"
         >
           Como funciona
         </h2>
-        <ol className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ icon: Icon, title, text }, i) => (
+        <p className="mt-3 max-w-xl text-lg text-white/75">{howItWorksIntro}</p>
+
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(({ icon: Icon, title, text, details }, i) => (
             <li
               key={title}
-              className="flex gap-4 rounded-3xl border border-white/15 bg-white/10 p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] sm:block sm:p-6"
+              className="rounded-3xl bg-gradient-to-br from-lime/40 via-white/10 to-white/5 p-px"
             >
-              <span className="font-display text-4xl leading-none font-extrabold text-lime sm:text-5xl">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="flex items-center gap-2 font-display text-lg font-bold sm:mt-4 sm:text-xl">
-                  <Icon aria-hidden="true" className="size-5 shrink-0 text-lime" />
-                  {title}
-                </h3>
-                <p className="mt-1 text-white/80 sm:mt-2">{text}</p>
+              <div className="flex h-full flex-col rounded-[calc(1.5rem-1px)] bg-deep/85 p-6">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl bg-lime text-ink shadow-[0_0_24px_rgb(207_218_88/0.35)]">
+                    <Icon aria-hidden="true" className="size-6" />
+                  </span>
+                  <span className="text-sm font-semibold text-white/55">Passo {i + 1}</span>
+                </div>
+                <h3 className="mt-5 font-display text-xl leading-snug font-bold">{title}</h3>
+                <p className="mt-2 text-white/75">{text}</p>
+                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                  {details.map((d) => (
+                    <li key={d} className="flex items-start gap-2 text-sm text-white/85">
+                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-lime" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}

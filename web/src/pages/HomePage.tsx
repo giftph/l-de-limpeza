@@ -1,7 +1,7 @@
 import { ContactBand } from '../components/home/ContactBand';
 import { ServiceList } from '../components/home/ServiceList';
 import { ServiceMarquee } from '../components/home/ServiceMarquee';
-import { StepsScroller } from '../components/home/StepsScroller';
+import { HowItWorks } from '../components/home/HowItWorks';
 import { WipeHero } from '../components/home/WipeHero';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
@@ -16,7 +16,7 @@ export function HomePage() {
       <WipeHero />
       <ServiceMarquee />
       <ServiceList />
-      <StepsScroller />
+      <HowItWorks />
       <ContactBand />
     </>
   );

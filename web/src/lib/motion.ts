@@ -19,18 +19,17 @@ export function usePrefersReducedMotion(): boolean {
 }
 
 /**
- * Scroll progress (0..1) of a tall section while its sticky child is pinned.
+ * Scroll progress (0..1) of an element. Never pins anything: the page always scrolls.
  * Writes `--p` on the element every animation frame instead of re-rendering React,
  * and optionally reports the value through onProgress (keep that callback stable).
  */
 export function useScrollProgress(
   ref: RefObject<HTMLElement | null>,
   enabled: boolean,
-  onProgress?: (p: number) => void,
-  // 'pinned': 0..1 while a tall section scrolls past its sticky child.
+  onProgress: ((p: number) => void) | undefined,
   // 'through': 0..1 from entering the viewport bottom to leaving the top.
   // 'leave': 0..1 while an element at the top scrolls away (done at 55% of a screen).
-  mode: 'pinned' | 'through' | 'leave' = 'pinned',
+  mode: 'through' | 'leave',
 ) {
   useEffect(() => {
     const el = ref.current;
@@ -46,11 +45,7 @@ export function useScrollProgress(
           ? // Counts from the first scroll for elements that start in the first screen.
             (window.scrollY - Math.max(0, rect.top + window.scrollY - vh)) /
             (Math.min(rect.height, vh) * 0.55)
-          : mode === 'through'
-            ? (vh - rect.top) / (vh + rect.height)
-            : rect.height > vh
-              ? -rect.top / (rect.height - vh)
-              : 1;
+          : (vh - rect.top) / (vh + rect.height);
       const p = Math.min(1, Math.max(0, raw));
       el.style.setProperty('--p', p.toFixed(4));
       onProgress?.(p);

@@ -1,4 +1,10 @@
-import { CalendarClock, ChevronRight, FileText, MessageCircle, Sparkle } from 'lucide-react';
+import {
+  CalendarClock,
+  ChevronRight,
+  MessageCircle,
+  Sparkle,
+  MessageSquareText,
+} from 'lucide-react';
 import { data, Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { ServiceIcon } from '../components/ServiceIcon';
@@ -92,7 +98,10 @@ export function ServicePage() {
           <ul className="rounded-3xl border border-white/20 bg-white/10 p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_24px_48px_rgb(1_30_13/0.45)]">
             {[
               { icon: CalendarClock, text: status.message },
-              { icon: FileText, text: 'Orçamento em PDF no seu WhatsApp, válido por 15 dias' },
+              {
+                icon: MessageSquareText,
+                text: 'Orçamento pelo WhatsApp, com valor e o que está incluso',
+              },
               ...company.hours.map((h) => ({
                 icon: CalendarClock,
                 text: `${h.days}: ${h.time}`,

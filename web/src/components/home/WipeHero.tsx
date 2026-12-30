@@ -1,4 +1,4 @@
-import { ArrowDown, CalendarClock, FileText, MessageCircle } from 'lucide-react';
+import { ArrowDown, CalendarClock, MessageCircle, MessageSquareText } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { getOpenStatus } from '../../lib/businessHours';
@@ -24,7 +24,7 @@ function HeroContent({ variant, status }: { variant: Variant; status: string }) 
 
   const facts = [
     { icon: CalendarClock, text: status },
-    { icon: FileText, text: 'Orçamento em PDF no seu WhatsApp, válido por 15 dias' },
+    { icon: MessageSquareText, text: 'Orçamento pelo WhatsApp, com valor e o que está incluso' },
     ...company.hours.map((h) => ({ icon: CalendarClock, text: `${h.days}: ${h.time}` })),
   ];
 
@@ -107,7 +107,8 @@ export function WipeHero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const status = getOpenStatus(useNow()).message;
 
-  useScrollProgress(sectionRef, !reduced);
+  // The hero is wiped as it scrolls away; nothing is pinned, so scrolling never stops.
+  useScrollProgress(sectionRef, !reduced, undefined, 'leave');
 
   // Blade angle follows the diagonal: the line moves 25% of the width over the full height.
   useEffect(() => {
@@ -138,13 +139,12 @@ export function WipeHero() {
   }
 
   return (
-    // Tall section = scroll distance for the wipe; the stage stays pinned meanwhile.
     <section
       ref={sectionRef}
       aria-label="Apresentação"
-      className="wipe relative h-[180svh] overflow-x-clip"
+      className="wipe relative h-svh overflow-x-clip"
     >
-      <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
+      <div ref={stageRef} className="relative h-full overflow-hidden">
         <div className="hero-light absolute inset-0 text-white">
           <HeroContent variant="clean" status={status} />
         </div>
