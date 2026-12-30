@@ -92,7 +92,7 @@ function SuccessCard({ id, name }: { id: string; name: string }) {
 export function QuotePage() {
   useDocumentMeta(
     'Pedir orçamento | L de Limpeza',
-    'Peça seu orçamento de limpeza em Senador Canedo, GO. Resposta pelo WhatsApp.',
+    'Peça seu orçamento de limpeza em Goiânia e região. Resposta pelo WhatsApp.',
   );
 
   const [params] = useSearchParams();
@@ -326,6 +326,7 @@ export function QuotePage() {
                     <Link
                       to="/privacidade"
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="font-semibold text-brand-dark underline underline-offset-4"
                     >
                       política de privacidade

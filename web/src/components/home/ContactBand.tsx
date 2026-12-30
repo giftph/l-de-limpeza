@@ -89,7 +89,7 @@ export function ContactBand() {
               </ChannelIcon>
               <dl>
                 <dt className="text-sm text-white/60">Onde atendemos</dt>
-                <dd className="mt-0.5 font-medium">{company.city}</dd>
+                <dd className="mt-0.5 font-medium">{company.serviceArea}</dd>
               </dl>
             </li>
           </ul>

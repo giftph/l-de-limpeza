@@ -31,14 +31,17 @@ function HeroContent({ variant, status }: { variant: Variant; status: string }) 
   return (
     <div className="mx-auto grid h-full max-w-6xl items-center gap-10 px-4 pt-6 pb-16 md:grid-cols-[1.35fr_1fr]">
       <div>
-        <p className={`font-semibold ${clean ? 'text-lime' : 'text-ink/55'}`}>{company.city}</p>
+        <p className={`font-semibold ${clean ? 'text-lime' : 'text-ink/55'}`}>
+          {company.serviceArea}
+        </p>
         {clean ? (
           <h1 className={`mt-3 ${headline}`}>Deixa que a gente limpa.</h1>
         ) : (
           <p className={`mt-3 ${headline} text-ink/75`}>Deixa que a gente limpa.</p>
         )}
         <p className={`mt-6 max-w-xl text-lg ${muted}`}>
-          Pós obra, mudança, escritórios, casas e contratos diários ou mensais em {company.city}.
+          Pós obra, mudança, escritórios, casas e contratos diários ou mensais em{' '}
+          {company.serviceArea}.
         </p>
         <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
           {clean ? (

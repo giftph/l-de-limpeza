@@ -52,7 +52,7 @@ describe('HomePage', () => {
 
   it('sets the page title', async () => {
     renderAt('/');
-    await waitFor(() => expect(document.title).toContain('Senador Canedo'));
+    await waitFor(() => expect(document.title).toContain('Goiânia e região'));
   });
 });
 

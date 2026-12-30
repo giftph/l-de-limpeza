@@ -34,8 +34,8 @@ export function ServicePage() {
   const whatsapp = whatsappUrl(serviceWhatsappMessage(service));
 
   useDocumentMeta(
-    `${service.name} em Senador Canedo, GO | L de Limpeza`,
-    `${service.name} em ${company.city}. ${service.description} Peça seu orçamento pelo site ou WhatsApp.`,
+    `${service.name} em Goiânia e região | L de Limpeza`,
+    `${service.name} em ${company.serviceArea}. ${service.description} Peça seu orçamento pelo site ou WhatsApp.`,
   );
 
   return (

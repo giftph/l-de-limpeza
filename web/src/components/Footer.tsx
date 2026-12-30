@@ -11,7 +11,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 pb-32 text-sm sm:grid-cols-[1fr_1.4fr_1fr] md:pb-12">
         <div className="space-y-1">
           <p className="font-display text-lg font-extrabold">{company.name}</p>
-          <p className="text-white/75">{company.city}</p>
+          <p className="text-white/75">Atendemos {company.serviceArea}</p>
+          <p className="text-white/75">Sede: {company.city}</p>
           <p className="text-white/75">CNPJ {company.cnpj}</p>
         </div>
 
