@@ -79,3 +79,19 @@
 .text-glow {
   text-shadow: 0 0 48px rgb(207 218 88 / 0.45);
 }
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.step-in {
+  animation: step-in 350ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: none;
+  }
+}

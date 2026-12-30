@@ -19,7 +19,7 @@ export function serviceLoader({ params }: LoaderFunctionArgs): Service {
 }
 
 const button =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl transition active:scale-[0.98] px-6 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2';
 
 export function ServicePage() {
   const service = useLoaderData<typeof serviceLoader>();

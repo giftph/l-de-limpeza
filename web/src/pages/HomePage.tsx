@@ -1,8 +1,8 @@
 import { ContactBand } from '../components/home/ContactBand';
 import { ServiceList } from '../components/home/ServiceList';
 import { ServiceMarquee } from '../components/home/ServiceMarquee';
-import { HomeHero } from '../components/home/HomeHero';
-import { HowItWorks } from '../components/home/HowItWorks';
+import { StepsScroller } from '../components/home/StepsScroller';
+import { WipeHero } from '../components/home/WipeHero';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 export function HomePage() {
@@ -13,10 +13,10 @@ export function HomePage() {
 
   return (
     <>
-      <HomeHero />
+      <WipeHero />
       <ServiceMarquee />
       <ServiceList />
-      <HowItWorks />
+      <StepsScroller />
       <ContactBand />
     </>
   );

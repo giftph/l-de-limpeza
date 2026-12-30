@@ -13,11 +13,11 @@ export function ContactBand() {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 -left-40 size-[36rem] -translate-y-1/2 rounded-full bg-emerald/45 blur-3xl"
       />
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:py-20 md:grid-cols-[1.3fr_1fr] md:items-center">
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:py-20 md:grid-cols-[1.3fr_1fr] md:items-center">
         <div>
           <h2
             id="contato"
-            className="scroll-mt-8 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl"
+            className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl"
           >
             Fale com a gente
           </h2>
@@ -44,7 +44,7 @@ export function ContactBand() {
           <p className="mt-4 text-white/75">Toque no número para abrir o WhatsApp.</p>
         </div>
 
-        <div className="rounded-3xl border border-white/15 bg-white/[0.07] p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] sm:p-8">
+        <div className="rounded-3xl border border-white/15 bg-white/[0.07] p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] backdrop-blur sm:p-8">
           <dl className="space-y-6">
             <div>
               <dt className="flex items-center gap-2 font-semibold">
@@ -67,7 +67,7 @@ export function ContactBand() {
           </dl>
           <Link
             to="/orcamento"
-            className="mt-8 flex min-h-12 items-center justify-center rounded-xl transition active:scale-[0.98] bg-lime px-6 font-semibold text-ink shadow-[0_0_32px_rgb(207_218_88/0.35)] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-8 flex min-h-12 items-center justify-center rounded-full bg-lime px-6 font-semibold text-ink shadow-[0_0_32px_rgb(207_218_88/0.35)] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Pedir orçamento
           </Link>
