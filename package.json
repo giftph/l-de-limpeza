@@ -13,7 +13,8 @@
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:push": "node scripts/db-push.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -23,6 +24,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
+    "supabase": "^3.8.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0"
   }
