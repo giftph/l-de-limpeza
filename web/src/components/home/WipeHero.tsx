@@ -1,8 +1,8 @@
-import { ArrowDown, CalendarClock, MessageCircle, MessageSquareText } from 'lucide-react';
+import { ArrowDown, CalendarClock, MessageSquareText, Phone } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { getOpenStatus } from '../../lib/businessHours';
-import { company, defaultWhatsappMessage, whatsappUrl } from '../../lib/company';
+import { company } from '../../lib/company';
 import { useNow, usePrefersReducedMotion, useScrollProgress } from '../../lib/motion';
 
 type Variant = 'clean' | 'dust';
@@ -40,7 +40,7 @@ function HeroContent({ variant, status }: { variant: Variant; status: string }) 
           <p className={`mt-3 ${headline} text-ink/75`}>Deixa que a gente limpa.</p>
         )}
         <p className={`mt-6 max-w-xl text-lg ${muted}`}>
-          Pós obra, mudança, escritórios, casas e contratos diários ou mensais em{' '}
+          Pós obra, limpeza industrial, galpões, imóveis desocupados e mudança em{' '}
           {company.serviceArea}.
         </p>
         <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
@@ -53,21 +53,20 @@ function HeroContent({ variant, status }: { variant: Variant; status: string }) 
                 Pedir orçamento
               </Link>
               <a
-                href={whatsappUrl(defaultWhatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={company.phoneHref}
+                aria-label={`Ligar agora para ${company.whatsappDisplay}`}
                 className={`${button} border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-brand-dark focus-visible:outline-white`}
               >
-                <MessageCircle aria-hidden="true" className="size-5" />
-                Falar no WhatsApp
+                <Phone aria-hidden="true" className="size-5" />
+                Ligar agora
               </a>
             </>
           ) : (
             <>
               <span className={`${button} bg-ink/15 text-ink/55`}>Pedir orçamento</span>
               <span className={`${button} border border-ink/25 text-ink/55`}>
-                <MessageCircle aria-hidden="true" className="size-5" />
-                Falar no WhatsApp
+                <Phone aria-hidden="true" className="size-5" />
+                Ligar agora
               </span>
               {/* Absolute so both layers keep the exact same layout. */}
               <span className="absolute top-full left-0 mt-6 flex items-center gap-2 text-sm font-semibold text-ink/70">
@@ -94,7 +93,7 @@ function HeroContent({ variant, status }: { variant: Variant; status: string }) 
           >
             <Icon
               aria-hidden="true"
-              className={`mt-0.5 size-5 shrink-0 ${clean ? 'text-lime' : 'text-ink/45'}`}
+              className={`mt-0.5 size-5 shrink-0 ${clean ? 'text-white' : 'text-ink/45'}`}
             />
             <span className={clean ? 'text-white' : 'text-ink/60'}>{text}</span>
           </li>

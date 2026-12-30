@@ -8,7 +8,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta';
 export function HomePage() {
   useDocumentMeta(
     'L de Limpeza | Limpeza profissional em Goiânia e região',
-    'Limpeza pós obra, pré e pós mudança, comercial, residencial e escritórios em Goiânia e região. Peça seu orçamento.',
+    'Limpeza pós obra, limpeza industrial, galpões, imóveis desocupados e pré e pós mudança em Goiânia e região. Peça seu orçamento.',
   );
 
   return (

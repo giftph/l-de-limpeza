@@ -68,7 +68,7 @@ export function ServicePage() {
               </ol>
             </nav>
 
-            <span className="mt-10 grid size-16 place-items-center rounded-2xl bg-lime text-ink shadow-[0_0_40px_rgb(207_218_88/0.5)]">
+            <span className="mt-10 grid size-16 place-items-center rounded-2xl bg-white text-brand-dark shadow-[0_0_40px_rgb(255_255_255/0.3)]">
               <ServiceIcon serviceId={service.id} className="size-8" />
             </span>
             <h1 className="mt-6 font-display text-[clamp(2.5rem,8vw,5rem)] leading-[1] font-extrabold tracking-[-0.035em]">
@@ -111,7 +111,7 @@ export function ServicePage() {
                 key={text}
                 className={`flex items-start gap-3 py-3 ${i > 0 ? 'border-t border-white/15' : ''}`}
               >
-                <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-lime" />
+                <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-white" />
                 <span>{text}</span>
               </li>
             ))}
@@ -141,8 +141,8 @@ export function ServicePage() {
                 onPointerMove={trackPointer}
                 className="spotlight flex items-center gap-4 rounded-3xl md:min-h-44 md:flex-col md:items-start md:justify-between md:gap-8 border border-white/10 bg-white/[0.04] p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors hover:border-lime/40"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-lime/15">
-                  <Sparkle aria-hidden="true" className="size-5 fill-lime text-lime" />
+                <span className="grid size-11 place-items-center rounded-xl bg-white/15">
+                  <Sparkle aria-hidden="true" className="size-5 fill-white text-white" />
                 </span>
                 <span className="font-display text-2xl leading-snug font-bold">{item}</span>
               </li>

@@ -56,11 +56,11 @@ supabase/seed.sql
 - WhatsApp: (62) 9 8178-4453
 - Sede: Senador Canedo, GO. Área de atendimento: Goiânia e região (usar nos textos do site; definido em 30/12/2026)
 - Razão/nome: L de Limpeza, CNPJ 18.111.733/0001-69
-- Horário (confirmado em 29/12/2026): segunda a sexta 07:00 às 18:00; sábado 07:00 às 12:00
+- Horário (confirmado em 30/12/2026): segunda a sexta 08:00 às 18:00; não atende aos sábados
 - Pedido de exclusão de dados: pelo WhatsApp
 - A empresa NÃO envia orçamento em PDF (informado em 30/12/2026): o orçamento é entregue pelo WhatsApp, com valor e itens. Não citar PDF nos textos do site. Etapa 6 e critério já ajustados.
 - Prazo de guarda de pedidos não convertidos: 12 meses (sugerido; confirmar antes do deploy)
-- Serviços: limpeza pré e pós mudança; pós obra; comercial e residencial; comercial diária ou mensal; escritórios e locais de trabalho. (Limpeza de eventos removida a pedido em 29/12/2026.)
+- Serviços (nesta ordem no site): pós obra (principal, destacar); industrial; galpões; imóveis desocupados; pré e pós mudança. Não faz: eventos, comercial/residencial avulsa, escritórios, contrato comercial diário ou mensal (definido em 30/12/2026). (Limpeza de eventos removida a pedido em 29/12/2026.)
 
 Não inventar depoimentos, fotos, números de clientes nem certificações. Sem foto real, usar ícones.
 

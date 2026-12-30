@@ -22,7 +22,7 @@ export function ServiceList() {
             Serviços
           </h2>
           <p className="max-w-sm text-white/70">
-            Escolha o serviço e peça o orçamento. A gente responde pelo WhatsApp.
+            Escolha o serviço e peça orçamento. Responderemos pelo WhatsApp.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ export function ServiceList() {
               onPointerMove={trackPointer}
               className="spotlight group flex w-[15rem] shrink-0 snap-start flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors hover:border-lime/40 lg:w-auto"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-lime text-ink shadow-[0_0_24px_rgb(207_218_88/0.35)]">
+              <span className="grid size-11 place-items-center rounded-xl bg-white text-brand-dark shadow-[0_0_24px_rgb(255_255_255/0.25)]">
                 <ServiceIcon serviceId={service.id} className="size-6" />
               </span>
               <h3 className="mt-4 font-display text-base leading-snug font-bold">

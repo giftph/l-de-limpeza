@@ -28,7 +28,7 @@ describe('HomePage', () => {
   it('shows the live open status', () => {
     renderAt('/');
     const contact = screen
-      .getByRole('heading', { name: 'Fale com a gente' })
+      .getByRole('heading', { name: 'Fale conosco' })
       .closest('section') as HTMLElement;
     expect(within(contact).getByText(/^(Aberto agora|Fechado agora)/)).toBeInTheDocument();
   });
@@ -37,10 +37,11 @@ describe('HomePage', () => {
     renderAt('/');
     expect(screen.getByRole('heading', { name: 'Como funciona' })).toBeInTheDocument();
     const contact = screen
-      .getByRole('heading', { name: 'Fale com a gente' })
+      .getByRole('heading', { name: 'Fale conosco' })
       .closest('section') as HTMLElement;
-    expect(within(contact).getByText('Segunda a sexta: 07:00 às 18:00')).toBeInTheDocument();
-    expect(within(contact).getByText('Sábado: 07:00 às 12:00')).toBeInTheDocument();
+    expect(within(contact).getByText('Segunda a sexta: 08:00 às 18:00')).toBeInTheDocument();
+    // No Saturday service.
+    expect(within(contact).queryByText(/Sábado/)).not.toBeInTheDocument();
   });
 
   it('links the quote CTA to /orcamento', () => {

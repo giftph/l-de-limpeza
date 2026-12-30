@@ -24,7 +24,7 @@ export function OtherServices({ currentId }: { currentId: string }) {
                 className="group flex h-full flex-col rounded-3xl border border-ink/10 p-5 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_18px_40px_rgb(1_61_27/0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 <span className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-deep text-lime">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-deep text-white">
                     <ServiceIcon serviceId={service.id} className="size-6" />
                   </span>
                   <ArrowUpRight

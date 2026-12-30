@@ -1,12 +1,11 @@
 // Opening hours in Brasília time. Weekday: 0 = Sunday ... 6 = Saturday.
 // Minutes since midnight. Keep in sync with company.hours.
 const schedule: Record<number, { open: number; close: number }> = {
-  1: { open: 7 * 60, close: 18 * 60 },
-  2: { open: 7 * 60, close: 18 * 60 },
-  3: { open: 7 * 60, close: 18 * 60 },
-  4: { open: 7 * 60, close: 18 * 60 },
-  5: { open: 7 * 60, close: 18 * 60 },
-  6: { open: 7 * 60, close: 12 * 60 },
+  1: { open: 8 * 60, close: 18 * 60 },
+  2: { open: 8 * 60, close: 18 * 60 },
+  3: { open: 8 * 60, close: 18 * 60 },
+  4: { open: 8 * 60, close: 18 * 60 },
+  5: { open: 8 * 60, close: 18 * 60 },
 };
 
 const weekdayNames = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];

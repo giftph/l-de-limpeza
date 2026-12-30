@@ -8,9 +8,11 @@ export const company = {
   serviceArea: 'Goiânia e região',
   whatsappDisplay: '(62) 9 8178-4453',
   whatsappNumber: '5562981784453',
+  // Same number, for phone calls (tel: link).
+  phoneHref: 'tel:+5562981784453',
   hours: [
-    { days: 'Segunda a sexta', time: '07:00 às 18:00' },
-    { days: 'Sábado', time: '07:00 às 12:00' },
+    // No Saturday service (confirmed 30/12/2026).
+    { days: 'Segunda a sexta', time: '08:00 às 18:00' },
   ],
 } as const;
 

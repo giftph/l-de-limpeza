@@ -7,6 +7,7 @@ import { routes } from './router';
 
 const PAGES = ['/', '/orcamento', '/privacidade', ...services.map((s) => `/servicos/${s.slug}`)];
 const WHATSAPP = 'https://wa.me/5562981784453';
+const PHONE = 'tel:+5562981784453';
 
 async function renderPage(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -60,6 +61,11 @@ describe.each(PAGES)('links and buttons on %s', (page) => {
         expect(link.href.startsWith(WHATSAPP), `wrong WhatsApp number: ${where}`).toBe(true);
         const text = new URL(link.href).searchParams.get('text');
         if (link.href !== WHATSAPP) expect(text, `empty WhatsApp message: ${where}`).toBeTruthy();
+        continue;
+      }
+
+      if (link.href.startsWith('tel:')) {
+        expect(link.href, `wrong phone number: ${where}`).toBe(PHONE);
         continue;
       }
 

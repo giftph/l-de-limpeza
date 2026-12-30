@@ -7,7 +7,7 @@ import { useNow } from '../../lib/motion';
 
 function ChannelIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-lime ring-1 ring-white/15">
+    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-white ring-1 ring-white/15">
       {children}
     </span>
   );
@@ -30,7 +30,7 @@ export function ContactBand() {
             id="contato"
             className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl"
           >
-            Fale com a gente
+            Fale conosco
           </h2>
           <p className="mt-3 max-w-lg text-lg text-white/75">
             Tire dúvidas, combine os detalhes ou peça seu orçamento direto pelo WhatsApp.
@@ -66,7 +66,7 @@ export function ContactBand() {
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="size-6 text-white/40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"
+                  className="size-6 text-white/40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                 />
               </a>
             </li>
