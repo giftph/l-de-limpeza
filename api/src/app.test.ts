@@ -28,11 +28,34 @@ describe('GET /health', () => {
     expect(response.headers['access-control-allow-origin']).toBe('https://site.example');
     await app.close();
   });
+
+  it('allows every origin in a comma-separated list and nothing else', async () => {
+    const app = await buildApp(
+      testEnv({ CORS_ORIGIN: 'https://ldelimpeza.com.br, https://www.ldelimpeza.com.br/' }),
+      { quotes: createFakeQuotes().repo },
+    );
+    const from = (origin: string) =>
+      app.inject({ method: 'GET', url: '/health', headers: { origin } });
+
+    for (const origin of ['https://ldelimpeza.com.br', 'https://www.ldelimpeza.com.br']) {
+      expect((await from(origin)).headers['access-control-allow-origin']).toBe(origin);
+    }
+    expect((await from('https://evil.example')).headers['access-control-allow-origin']).toBe(
+      undefined,
+    );
+    await app.close();
+  });
 });
 
 describe('parseEnv', () => {
   it('applies defaults', () => {
     expect(testEnv()).toMatchObject({ PORT: 3333, DEMO_MODE: false });
+  });
+
+  it('rejects an invalid CORS origin', () => {
+    expect(() => testEnv({ CORS_ORIGIN: 'https://ok.example,not-a-url' })).toThrow(
+      /Invalid environment variables/,
+    );
   });
 
   it('rejects an invalid port', () => {
