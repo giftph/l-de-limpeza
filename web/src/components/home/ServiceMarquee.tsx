@@ -12,8 +12,8 @@ export function ServiceMarquee() {
   const names = [...services, ...services].map((s) => s.name);
 
   return (
-    <div ref={ref} aria-hidden="true" className="overflow-hidden bg-lime py-5 text-ink">
-      <div className="flex w-max translate-x-[calc(var(--p,0.5)*-40%)] items-center gap-6 font-display text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl">
+    <div ref={ref} aria-hidden="true" className="overflow-hidden bg-lime py-3 text-ink sm:py-5">
+      <div className="flex w-max translate-x-[calc(var(--p,0.5)*-40%)] items-center gap-6 font-display text-xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl">
         {names.map((name, i) => (
           <Fragment key={i}>
             <span>{name}</span>

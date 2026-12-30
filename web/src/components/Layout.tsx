@@ -1,8 +1,9 @@
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 import { isDemoMode } from '../lib/env';
 import { DemoBanner } from './DemoBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { MobileActionBar } from './MobileActionBar';
 import { WhatsAppButton } from './WhatsAppButton';
 
 type LayoutProps = {
@@ -19,6 +20,8 @@ export function Layout({ demo = isDemoMode }: LayoutProps) {
       </main>
       <Footer />
       <WhatsAppButton />
+      <MobileActionBar />
+      <ScrollRestoration />
     </div>
   );
 }

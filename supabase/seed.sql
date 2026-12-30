@@ -7,7 +7,6 @@ insert into public.services (id, name, description) values
   ('00000000-0000-4000-8000-000000000002', 'Limpeza pós obra', 'Remoção de poeira e resíduos depois de obra ou reforma.'),
   ('00000000-0000-4000-8000-000000000003', 'Limpeza comercial e residencial', 'Limpeza de casas, apartamentos e espaços comerciais.'),
   ('00000000-0000-4000-8000-000000000004', 'Limpeza comercial diária ou mensal', 'Contrato recorrente para empresas.'),
-  ('00000000-0000-4000-8000-000000000005', 'Limpeza de eventos', 'Antes, durante e após eventos.'),
   ('00000000-0000-4000-8000-000000000006', 'Limpeza de escritórios', 'Escritórios e locais de trabalho.')
 on conflict (id) do nothing;
 
@@ -22,7 +21,7 @@ insert into public.customers (id, name, phone, neighborhood) values
   ('00000000-0000-4000-8000-000000000202', 'Cliente Exemplo Dois', '5562900000002', 'Bairro Exemplo B'),
   ('00000000-0000-4000-8000-000000000203', 'Empresa Fictícia Ltda', '5562900000003', 'Bairro Exemplo C'),
   ('00000000-0000-4000-8000-000000000204', 'Cliente Exemplo Quatro', '5562900000004', 'Bairro Exemplo A'),
-  ('00000000-0000-4000-8000-000000000205', 'Evento Teste', '5562900000005', 'Bairro Exemplo D')
+  ('00000000-0000-4000-8000-000000000205', 'Cliente Exemplo Cinco', '5562900000005', 'Bairro Exemplo D')
 on conflict (id) do nothing;
 
 insert into public.quote_requests
@@ -36,8 +35,8 @@ values
    'Escritório', 200, current_date + 3, 'Limpeza diária, segunda a sexta.', now() - interval '2 days', 'enviado'),
   ('00000000-0000-4000-8000-000000000304', '00000000-0000-4000-8000-000000000204', '00000000-0000-4000-8000-000000000003',
    'Casa', 90, current_date + 1, null, now() - interval '4 days', 'aprovado'),
-  ('00000000-0000-4000-8000-000000000305', '00000000-0000-4000-8000-000000000205', '00000000-0000-4000-8000-000000000005',
-   'Salão de eventos', 300, current_date + 2, 'Evento no sábado à noite.', now() - interval '5 days', 'aprovado'),
+  ('00000000-0000-4000-8000-000000000305', '00000000-0000-4000-8000-000000000205', '00000000-0000-4000-8000-000000000003',
+   'Loja', 300, current_date + 2, 'Loja nova, limpeza antes da inauguração.', now() - interval '5 days', 'aprovado'),
   ('00000000-0000-4000-8000-000000000306', '00000000-0000-4000-8000-000000000202', '00000000-0000-4000-8000-000000000006',
    'Escritório', 40, current_date - 3, null, now() - interval '10 days', 'recusado')
 on conflict (id) do nothing;
@@ -46,8 +45,8 @@ insert into public.quote_items (id, request_id, description, quantity, unit_pric
   ('00000000-0000-4000-8000-000000000401', '00000000-0000-4000-8000-000000000303', 'Limpeza diária (mês)', 1, 350000),
   ('00000000-0000-4000-8000-000000000402', '00000000-0000-4000-8000-000000000303', 'Material de limpeza', 1, 40000),
   ('00000000-0000-4000-8000-000000000403', '00000000-0000-4000-8000-000000000304', 'Limpeza residencial por m²', 90, 450),
-  ('00000000-0000-4000-8000-000000000404', '00000000-0000-4000-8000-000000000305', 'Limpeza antes do evento', 1, 60000),
-  ('00000000-0000-4000-8000-000000000405', '00000000-0000-4000-8000-000000000305', 'Limpeza após o evento', 1, 80000)
+  ('00000000-0000-4000-8000-000000000404', '00000000-0000-4000-8000-000000000305', 'Limpeza completa da loja', 1, 60000),
+  ('00000000-0000-4000-8000-000000000405', '00000000-0000-4000-8000-000000000305', 'Limpeza de vidros da fachada', 1, 80000)
 on conflict (id) do nothing;
 
 -- Times in Brasília time (company opens at 07:00).

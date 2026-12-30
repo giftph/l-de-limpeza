@@ -59,7 +59,7 @@ supabase/seed.sql
 - Horário (confirmado em 29/12/2026): segunda a sexta 07:00 às 18:00; sábado 07:00 às 12:00
 - Pedido de exclusão de dados: pelo WhatsApp
 - Prazo de guarda de pedidos não convertidos: 12 meses (sugerido; confirmar antes do deploy)
-- Serviços: limpeza pré e pós mudança; pós obra; comercial e residencial; comercial diária ou mensal; antes, durante e após eventos; escritórios e locais de trabalho.
+- Serviços: limpeza pré e pós mudança; pós obra; comercial e residencial; comercial diária ou mensal; escritórios e locais de trabalho. (Limpeza de eventos removida a pedido em 29/12/2026.)
 
 Não inventar depoimentos, fotos, números de clientes nem certificações. Sem foto real, usar ícones.
 

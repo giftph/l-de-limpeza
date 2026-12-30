@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { services } from '../lib/services';
@@ -53,9 +53,9 @@ describe('HomePage', () => {
     for (const cta of ctas) expect(cta).toHaveAttribute('href', '/orcamento');
   });
 
-  it('sets the page title', () => {
+  it('sets the page title', async () => {
     renderAt('/');
-    expect(document.title).toContain('Senador Canedo');
+    await waitFor(() => expect(document.title).toContain('Senador Canedo'));
   });
 });
 

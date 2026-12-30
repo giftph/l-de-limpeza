@@ -4,6 +4,7 @@ import { ErrorPage } from './pages/ErrorPage';
 import { HomePage } from './pages/HomePage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { serviceLoader, ServicePage } from './pages/ServicePage';
 
 // Real pages replace the remaining placeholders in later steps.
 export const routes: RouteObject[] = [
@@ -15,6 +16,7 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'orcamento', element: <PlaceholderPage title="Pedir orçamento" /> },
       { path: 'privacidade', element: <PrivacyPage /> },
+      { path: 'servicos/:slug', loader: serviceLoader, element: <ServicePage /> },
     ],
   },
 ];
